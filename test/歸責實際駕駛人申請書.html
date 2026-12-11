@@ -1,0 +1,2089 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歸責實際駕駛人申請書</title>
+<style>
+    /* ===== 基礎與列印設定 (100% 離線版) ===== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #e9ecef;
+      color: #000;
+      font-family: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "KaiTi", "PMingLiU", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== 上方操作列 (列印時隱藏) ===== */
+    .top-bar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid #d0d7de;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      padding: 10px 16px;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    /* 上面中間左側：上一頁；上面中間右側：列印 */
+    .top-center-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      max-width: 210mm;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 136px;
+      padding: 9px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn-back {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      border-color: #cbd5e1;
+    }
+
+    .nav-btn-back:hover {
+      background-color: #e5e7eb;
+    }
+
+    .nav-btn-print {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e40af;
+    }
+
+    .nav-btn-print:hover {
+      background-color: #1e40af;
+    }
+
+    /* ===== 第 1 層：身分證正反面圖檔拖曳與框選區 (列印時隱藏) ===== */
+    .upload-section {
+      max-width: 210mm;
+      margin: 14px auto 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.09);
+      border: 1px solid #cbd5e1;
+      padding: 14px 18px;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    }
+
+    .upload-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .upload-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-header h3 {
+      margin: 0;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .status-badge.ready {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .upload-header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .tool-btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .tool-btn-sm {
+      padding: 3px 9px;
+      font-size: 12px;
+    }
+
+    .tool-btn-primary {
+      background: #0f766e;
+      color: #fff;
+      border-color: #0d9488;
+    }
+
+    .tool-btn-primary:hover {
+      background: #115e59;
+    }
+
+    .tool-btn-accent {
+      background: #2563eb;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .tool-btn-accent:hover {
+      background: #1d4ed8;
+    }
+
+    .tool-btn-danger {
+      background: #fff;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    .tool-btn-danger:hover {
+      background: #fef2f2;
+    }
+
+    .tool-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 尺寸與去白邊選項列 */
+    .mode-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-label {
+      font-weight: 700;
+      color: #0f172a;
+      margin-right: 2px;
+    }
+
+    .mode-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 600;
+    }
+
+    .trim-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .trim-slider-wrap.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .trim-slider-wrap input[type="range"] {
+      width: 120px;
+      cursor: pointer;
+    }
+
+    .trim-val-badge {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    /* 正反面雙拖曳區 */
+    .drop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .drop-zone {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 12px;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 150px;
+      position: relative;
+    }
+
+    .drop-zone:hover {
+      border-color: #64748b;
+    }
+
+    .drop-zone.drag-over {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    .drop-zone.editing {
+      border-color: #0f766e;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    }
+
+    .drop-zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drop-zone-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .drop-zone-size {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .drop-zone-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 6px;
+      min-height: 82px;
+      text-align: center;
+    }
+
+    .drop-placeholder {
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 6px;
+    }
+
+    .drop-placeholder strong {
+      color: #1d4ed8;
+    }
+
+    .drop-zone.filled .drop-placeholder {
+      display: none;
+    }
+
+    .drop-preview-img {
+      display: none;
+      max-width: 100%;
+      max-height: 120px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      object-fit: contain;
+    }
+
+    .drop-zone.filled .drop-preview-img {
+      display: block;
+    }
+
+    .drop-zone-actions {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #bbf7d0;
+    }
+
+    .drop-zone.filled .drop-zone-actions {
+      display: flex;
+    }
+
+    /* ===== 手動框選畫布區 (直接位於第 1 層下方) ===== */
+    .cropper-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #cbd5e1;
+    }
+
+    .cropper-box.open {
+      display: block;
+    }
+
+    .cropper-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cropper-toolbar-left,
+    .cropper-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cropper-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f766e;
+    }
+
+    .cropper-stage {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #334155;
+    }
+
+    #cropCanvas {
+      display: block;
+      max-width: 100%;
+      max-height: 520px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .cropper-hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .upload-footnote {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    /* ===== A4 文件頁面 ===== */
+    .pages-container {
+      padding: 18px 0 36px 0;
+    }
+
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ===== 第 1 頁：歸責實際駕駛人申請書 (1:1 還原) ===== */
+    #page-1 {
+      padding: 13mm 15mm 12mm 15mm;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      margin: 0 0 6mm 0;
+      line-height: 1.25;
+    }
+
+    .doc-date-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      font-size: 12pt;
+      margin-bottom: 2.5mm;
+      padding-right: 1mm;
+    }
+
+    .date-input {
+      border: none;
+      border-bottom: 1px dotted #aaa;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12pt;
+      text-align: center;
+      color: #000;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .date-input:focus {
+      background: #eff6ff;
+      border-bottom: 1px solid #2563eb;
+    }
+
+    .date-year {
+      width: 15mm;
+      margin-left: 2mm;
+    }
+
+    .date-month,
+    .date-day {
+      width: 11mm;
+      margin-left: 2mm;
+    }
+
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border: 1.2px solid #000;
+      font-size: 11.5pt;
+    }
+
+    .form-table td {
+      border: 1px solid #000;
+      padding: 2mm 3mm;
+      vertical-align: middle;
+      line-height: 1.5;
+    }
+
+    .col-label {
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .cell-plate-label {
+      letter-spacing: 4px;
+    }
+
+    .cell-ticket-label {
+      letter-spacing: 4px;
+    }
+
+    .cell-basis-label {
+      letter-spacing: 2px;
+    }
+
+    .row-top {
+      height: 11.5mm;
+    }
+
+    .row-reason {
+      height: 10.5mm;
+    }
+
+    .row-basis {
+      height: 16mm;
+    }
+
+    .row-docs {
+      height: 87mm;
+    }
+
+    .row-person {
+      height: 29mm;
+    }
+
+    .row-person-sm {
+      height: 27.5mm;
+    }
+
+    .form-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5pt;
+      color: #000;
+      outline: none;
+      padding: 1px 2px;
+    }
+
+    .form-input:focus {
+      background: #eff6ff;
+    }
+
+    .inline-driver-input {
+      width: 44mm;
+      border: none;
+      border-bottom: 1px dotted #bbb;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5pt;
+      text-align: center;
+      color: #000;
+      outline: none;
+      margin: 0 2mm;
+    }
+
+    .inline-driver-input:focus {
+      background: #eff6ff;
+      border-bottom-color: #2563eb;
+    }
+
+    .u-text {
+      text-decoration: underline;
+      text-underline-offset: 2.5px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* 應備資料左欄 */
+    .docs-left-title {
+      font-size: 11.5pt;
+      text-align: center;
+      margin-bottom: 1.5mm;
+    }
+
+    .docs-left-note {
+      font-size: 10pt;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    /* 應備資料右欄條列 (懸掛縮排 1:1 對齊原件) */
+    .docs-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 11.2pt;
+      line-height: 1.56;
+    }
+
+    .docs-list li {
+      padding-left: 1.6em;
+      text-indent: -1.6em;
+      text-align: justify;
+      margin-bottom: 1.2mm;
+    }
+
+    .docs-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 身分資料欄位 */
+    .person-cell {
+      vertical-align: top !important;
+      padding: 2.2mm 3mm !important;
+    }
+
+    .person-line {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 3.4mm;
+      line-height: 1.4;
+    }
+
+    .person-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .person-field-label {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .person-input {
+      flex: 1;
+      min-width: 20mm;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11.5pt;
+      color: #000;
+      outline: none;
+      padding: 0 2px;
+    }
+
+    .person-input:focus {
+      background: #eff6ff;
+    }
+
+    .person-input::placeholder {
+      color: #777777;
+      opacity: 1;
+    }
+
+    /* 底部備註 (懸掛縮排 1:1 對齊原件) */
+    .doc-remark {
+      margin-top: 2.8mm;
+      font-size: 10.2pt;
+      line-height: 1.55;
+      padding-left: 4.1em;
+      text-indent: -4.1em;
+      text-align: justify;
+    }
+
+    /* ===== 第 2 頁：純影像頁（無任何文字，1:1 實際尺寸列印） ===== */
+    /* A4 寬 210mm: 左 85.7mm + 欄距 10mm + 右 85.7mm = 181.4mm (左右各留 14.3mm) */
+    #page-2 {
+      padding: 24mm 14mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .id-cards-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10mm;
+      width: 100%;
+    }
+
+    .id-card-frame {
+      width: 85.7mm;
+      height: 54mm;
+      box-sizing: content-box;
+      outline: 0.35mm dashed #cbd5e1;
+      background-color: #f8fafc;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .id-card-frame.has-image {
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .id-card-img {
+      width: 100%;
+      height: 100%;
+      display: none;
+      object-fit: fill;
+    }
+
+    .id-card-frame.has-image .id-card-img {
+      display: block;
+    }
+
+    /* ===== 列印樣式 ===== */
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .pages-container {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .a4-page {
+        width: 210mm !important;
+        height: 296.5mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: hidden !important;
+      }
+
+      .date-input,
+      .inline-driver-input,
+      .form-input,
+      .person-input {
+        border-bottom: none !important;
+        background: transparent !important;
+      }
+
+      #page-2 {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+
+      #page-2.is-empty {
+        display: none !important;
+      }
+
+      .id-card-frame {
+        outline: none !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 上方導覽列 (列印時自動隱藏) ===== -->
+  <div class="top-bar-wrapper no-print">
+    <!-- 上面中間左側：上一頁；上面中間右側：列印 -->
+    <div class="top-center-nav">
+      <button type="button" id="btnBack" class="nav-btn nav-btn-back" title="返回上一頁">
+        &#8592; 上一頁
+      </button>
+      <button type="button" id="btnPrint" class="nav-btn nav-btn-print" title="列印文件">
+        &#128424; 列印
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== 第 1 層：身分證正反面圖檔拖曳與框選區 (直接顯示，列印時自動隱藏) ===== -->
+  <section id="uploadSection" class="upload-section no-print" aria-label="身分證正反面圖檔拖曳與框選區">
+    <div class="upload-header">
+      <div class="upload-title-group">
+        <h3>&#128193; 身分證正反面圖檔（拖曳掃描檔自動去白邊 &#8594; 直接 1:1 置於第 2 頁）</h3>
+        <span id="captureStatusBadge" class="status-badge">第2頁：尚未匯入 (0/2)</span>
+      </div>
+      <div class="upload-header-actions">
+        <button type="button" id="btnJumpPage2" class="tool-btn tool-btn-sm" style="display:none;">
+          &#128196; 檢視第2頁
+        </button>
+        <button type="button" id="btnClearBoth" class="tool-btn tool-btn-sm tool-btn-danger" style="display:none;">
+          清除正反面
+        </button>
+      </div>
+    </div>
+
+    <!-- 列印尺寸與掃描去白邊設定 -->
+    <div class="mode-bar">
+      <div class="mode-row">
+        <div class="mode-group">
+          <span class="mode-label">列印尺寸 (1:1)：</span>
+          <button type="button" class="tool-btn tool-btn-sm active" data-size-mode="auto">自動 1:1 (寬85.7mm)</button>
+          <button type="button" class="tool-btn tool-btn-sm" data-size-mode="1">1 人 (85.7×54mm)</button>
+          <button type="button" class="tool-btn tool-btn-sm" data-size-mode="2">2 人 (85.7×108mm)</button>
+          <button type="button" class="tool-btn tool-btn-sm" data-size-mode="3">3 人 (85.7×162mm)</button>
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <div class="mode-group">
+          <label class="mode-check" title="拖曳或匯入掃描檔時自動偵測背景、過濾黑邊與雜點並裁除四周白邊">
+            <input type="checkbox" id="chkAutoTrim" checked>
+            掃描自動去白邊（自動過濾黑邊與灰塵雜點）
+          </label>
+        </div>
+        <div id="trimSliderWrap" class="trim-slider-wrap" title="若掃描背景偏灰沒去乾淨可往右調高；若吃到證件淺色邊緣可往左調低">
+          <label for="trimStrengthSlider">去白邊強度：</label>
+          <input type="range" id="trimStrengthSlider" min="10" max="90" step="1" value="45">
+          <span id="trimStrengthVal" class="trim-val-badge">45</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 正面 / 反面雙拖曳區（支援一次拖曳 2 個檔案自動分配正反面） -->
+    <div class="drop-grid">
+      <!-- 正面 -->
+      <div id="dropZoneFront" class="drop-zone" data-side="front">
+        <div class="drop-zone-top">
+          <span class="drop-zone-title">1. 正面圖檔</span>
+          <span id="sizeLabelFront" class="drop-zone-size"></span>
+        </div>
+        <div id="dropBodyFront" class="drop-zone-body" title="點擊選擇圖檔，或直接將圖檔拖曳至此">
+          <div class="drop-placeholder">
+            將 <strong>正面圖檔</strong> 拖曳至此<br>
+            或點擊選取（一次拖 2 檔自動分正反面）
+          </div>
+          <img id="previewFront" class="drop-preview-img" alt="">
+        </div>
+        <div class="drop-zone-actions">
+          <button type="button" class="tool-btn tool-btn-sm tool-btn-primary" onclick="openCropper('front')">&#9986; 手動框選</button>
+          <button type="button" class="tool-btn tool-btn-sm" onclick="rotateSide('front', 90)">&#8635; 轉 90°</button>
+          <button type="button" class="tool-btn tool-btn-sm" onclick="retrimSide('front')">&#10024; 重去白邊</button>
+          <button type="button" class="tool-btn tool-btn-sm tool-btn-danger" onclick="clearSide('front')">清除</button>
+        </div>
+        <input type="file" id="fileInputFront" accept="image/*" multiple style="display:none;">
+      </div>
+
+      <!-- 反面 -->
+      <div id="dropZoneBack" class="drop-zone" data-side="back">
+        <div class="drop-zone-top">
+          <span class="drop-zone-title">2. 反面圖檔</span>
+          <span id="sizeLabelBack" class="drop-zone-size"></span>
+        </div>
+        <div id="dropBodyBack" class="drop-zone-body" title="點擊選擇圖檔，或直接將圖檔拖曳至此">
+          <div class="drop-placeholder">
+            將 <strong>反面圖檔</strong> 拖曳至此<br>
+            或點擊選取（一次拖 2 檔自動分正反面）
+          </div>
+          <img id="previewBack" class="drop-preview-img" alt="">
+        </div>
+        <div class="drop-zone-actions">
+          <button type="button" class="tool-btn tool-btn-sm tool-btn-primary" onclick="openCropper('back')">&#9986; 手動框選</button>
+          <button type="button" class="tool-btn tool-btn-sm" onclick="rotateSide('back', 90)">&#8635; 轉 90°</button>
+          <button type="button" class="tool-btn tool-btn-sm" onclick="retrimSide('back')">&#10024; 重去白邊</button>
+          <button type="button" class="tool-btn tool-btn-sm tool-btn-danger" onclick="clearSide('back')">清除</button>
+        </div>
+        <input type="file" id="fileInputBack" accept="image/*" multiple style="display:none;">
+      </div>
+    </div>
+
+    <!-- 手動框選微調區（拉入圖檔後隨時可點「手動框選」微調裁切部位，即時更新第 2 頁） -->
+    <div id="cropperBox" class="cropper-box">
+      <div class="cropper-toolbar">
+        <div class="cropper-toolbar-left">
+          <span id="cropperTitle" class="cropper-title">&#9986; 手動框選：正面</span>
+          <span id="cropSizeReadout" style="font-size:12.5px; color:#334155; font-weight:600;"></span>
+        </div>
+        <div class="cropper-toolbar-right">
+          <button type="button" id="btnCropAutoTrim" class="tool-btn tool-btn-sm">&#10024; 套用自動去白邊</button>
+          <button type="button" id="btnCropSelectAll" class="tool-btn tool-btn-sm">&#9635; 全選原圖</button>
+          <button type="button" id="btnCropRotate90" class="tool-btn tool-btn-sm">&#8635; 旋轉 90°</button>
+          <button type="button" id="btnCloseCropper" class="tool-btn tool-btn-sm tool-btn-accent">&#10003; 完成框選</button>
+        </div>
+      </div>
+
+      <div class="cropper-stage">
+        <canvas id="cropCanvas" width="800" height="500"></canvas>
+      </div>
+
+      <div class="cropper-hint">
+        操作提示：在畫布上直接拖曳綠框內部可移動、拉動 8 個白色控制點可調整大小、在框外空白處按住拖曳可重新畫框，調整結果會即時同步至第 2 頁。
+      </div>
+    </div>
+
+    <div class="upload-footnote">
+      提示：專為掃描機 A4 掃描檔強化（自動取樣紙張／蓋板底色、忽略掃描邊緣黑線與玻璃灰塵雜點）。若掃描底色偏暗可將「去白邊強度」滑桿往右微調，立即同步更新第 2 頁。列印時請設定「縮放：100% / 實際大小」及「邊界：無」。
+    </div>
+  </section>
+
+  <!-- ===== A4 文件主體 ===== -->
+  <main class="pages-container">
+
+    <!-- ==================== 第 1 頁：歸責實際駕駛人申請書 ==================== -->
+    <div id="page-1" class="a4-page">
+      <h1 class="doc-title">歸責實際駕駛人申請書</h1>
+
+      <div class="doc-date-row">
+        <span>申請日期：</span>
+        <input type="text" id="rocYear" class="date-input date-year" maxlength="4" aria-label="民國年">
+        <span>年</span>
+        <input type="text" id="rocMonth" class="date-input date-month" maxlength="2" aria-label="月">
+        <span>月</span>
+        <input type="text" id="rocDay" class="date-input date-day" maxlength="2" aria-label="日">
+        <span>日</span>
+      </div>
+
+      <table class="form-table">
+        <colgroup>
+          <col style="width: 18%;">
+          <col style="width: 25%;">
+          <col style="width: 12%;">
+          <col style="width: 45%;">
+        </colgroup>
+
+        <!-- 第 1 列：車號 / 單號 -->
+        <tr class="row-top">
+          <td class="col-label cell-plate-label">車 號</td>
+          <td>
+            <input type="text" class="form-input" aria-label="車號">
+          </td>
+          <td class="col-label cell-ticket-label">單 號</td>
+          <td>
+            <input type="text" class="form-input" aria-label="單號">
+          </td>
+        </tr>
+
+        <!-- 第 2 列：歸責原因 -->
+        <tr class="row-reason">
+          <td class="col-label">歸責原因</td>
+          <td colspan="3">
+            本案違規當時駕駛人確屬<input type="text" class="inline-driver-input" aria-label="實際駕駛人姓名">駕駛無訛。
+          </td>
+        </tr>
+
+        <!-- 第 3 列：依據 -->
+        <tr class="row-basis">
+          <td class="col-label cell-basis-label">依據</td>
+          <td colspan="3">
+            <span class="u-text">道路交通管理處罰條例第85條及違反道路交通管理事件統一裁罰基準及處理細則第36條</span>。
+          </td>
+        </tr>
+
+        <!-- 第 4 列：應備資料 -->
+        <tr class="row-docs">
+          <td class="col-label">
+            <div class="docs-left-title">應備資料</div>
+            <div class="docs-left-note">(右列資料備齊且內容需清晰可辨識)</div>
+          </td>
+          <td colspan="3" style="vertical-align: top; padding-top: 2.5mm; padding-bottom: 2.5mm;">
+            <ol class="docs-list">
+              <li>1、提供<span class="u-text">本申請書</span>正本。</li>
+              <li>2、違規舉發通知單及<span class="u-text">採證相片</span>正本各1份(如無法提供，應附「<span class="u-text">切結書</span>」為憑)。</li>
+              <li>3、原被通知人身分證正反面影本(若為公司、行號請附相關登記證明文件，如經濟部函、縣(市)政府函、商業登記抄本……等；若為機關、學校或團體請附正式證明文件)。</li>
+              <li>4、駕駛人有效駕駛執照或身分證正反面影本。</li>
+              <li>5、其他相關佐證資料（如車輛租賃契約書、自備車輛參與經營契約書…等）；非租賃車實有租賃之情事時，本機關將移請權責機關卓處，且不予受理。</li>
+              <li>6、委託辦理另附受託人身分證正反面影本。</li>
+              <li>7、駕駛人切結書正本(經處罰機關視個案認定並通知後再行提供)。</li>
+            </ol>
+          </td>
+        </tr>
+
+        <!-- 第 5 列：原被通知人身分資料 -->
+        <tr class="row-person">
+          <td class="col-label">
+            原被通知人<br>身分資料
+          </td>
+          <td colspan="3" class="person-cell">
+            <div class="person-line">
+              <span class="person-field-label">姓名/名稱：</span>
+              <input type="text" class="person-input" placeholder="(簽章；非自然人請蓋大小章)" aria-label="原被通知人姓名或名稱">
+            </div>
+            <div class="person-line">
+              <span class="person-field-label">身分(居留)證字號/統一編號：</span>
+              <input type="text" class="person-input" aria-label="原被通知人證號或統編">
+            </div>
+            <div class="person-line">
+              <span class="person-field-label">電話：</span>
+              <input type="text" class="person-input" aria-label="原被通知人電話">
+            </div>
+          </td>
+        </tr>
+
+        <!-- 第 6 列：駕駛人身分資料 -->
+        <tr class="row-person-sm">
+          <td class="col-label">
+            駕駛人<br>身分資料
+          </td>
+          <td colspan="3" class="person-cell">
+            <div class="person-line">
+              <span class="person-field-label">姓名：</span>
+              <input type="text" class="person-input" placeholder="(簽章)" aria-label="駕駛人姓名">
+            </div>
+            <div class="person-line">
+              <span class="person-field-label">身分(居留)證字號/護照號碼：</span>
+              <input type="text" class="person-input" aria-label="駕駛人證號或護照號碼">
+            </div>
+            <div class="person-line">
+              <span class="person-field-label">電話：</span>
+              <input type="text" class="person-input" aria-label="駕駛人電話">
+            </div>
+          </td>
+        </tr>
+
+        <!-- 第 7 列：受託人身分資料 -->
+        <tr class="row-person-sm">
+          <td class="col-label">
+            受託人<br>身分資料
+          </td>
+          <td colspan="3" class="person-cell">
+            <div class="person-line">
+              <span class="person-field-label">姓名：</span>
+              <input type="text" class="person-input" placeholder="(簽章)" aria-label="受託人姓名">
+            </div>
+            <div class="person-line">
+              <span class="person-field-label">身分(居留)證字號/護照號碼：</span>
+              <input type="text" class="person-input" aria-label="受託人證號或護照號碼">
+            </div>
+            <div class="person-line">
+              <span class="person-field-label">電話：</span>
+              <input type="text" class="person-input" aria-label="受託人電話">
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="doc-remark">
+        ※備註：移轉案件另有其他違規情事者，受理機關將就違規明確部分，本於職權予以改罰及加罰。倘涉及違反其他法令規定者，則移請權責機關查處；倘被歸責人提出疑義，受理機關將重新列管原被通知人。另依中華民國刑法第214條規定：「明知為不實之事項，而使公務員登載於職務上所掌之公文書，足以生損害於公眾或他人者，處三年以下有期徒刑、拘役或一萬五千元以下罰金。」
+      </div>
+    </div>
+
+    <!-- ==================== 第 2 頁：純影像頁（無任何文字，1:1 實際尺寸列印） ==================== -->
+    <div id="page-2" class="a4-page is-empty">
+      <div class="id-cards-row">
+        <div id="frameFront" class="id-card-frame">
+          <img id="imgFront" class="id-card-img" alt="">
+        </div>
+        <div id="frameBack" class="id-card-frame">
+          <img id="imgBack" class="id-card-img" alt="">
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===== 1. 實體尺寸常數 =====
+      const CARD_W_MM = 85.7;
+      const CARD_H_MM = 54.0;
+      const MAX_HEIGHT_MM = 248.0; // A4 安全列印最大高度
+
+      // ===== 2. 預設代入今日民國年日期 =====
+      function setTodayRocDate() {
+        const now = new Date();
+        document.getElementById('rocYear').value = now.getFullYear() - 1911;
+        document.getElementById('rocMonth').value = now.getMonth() + 1;
+        document.getElementById('rocDay').value = now.getDate();
+      }
+
+      // 點擊第 1 頁輸入框自動全選，方便快速覆寫
+      document.querySelectorAll('#page-1 input[type="text"]').forEach(function (inp) {
+        inp.addEventListener('focus', function () {
+          this.select();
+        });
+      });
+
+      // ===== 3. 上方導覽按鈕 =====
+      document.getElementById('btnBack').addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.close();
+        }
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', function () {
+        window.print();
+      });
+
+      // ===== 4. DOM 參照 =====
+      const page2El = document.getElementById('page-2');
+      const frameFront = document.getElementById('frameFront');
+      const frameBack = document.getElementById('frameBack');
+      const imgFront = document.getElementById('imgFront');
+      const imgBack = document.getElementById('imgBack');
+
+      const captureStatusBadge = document.getElementById('captureStatusBadge');
+      const btnJumpPage2 = document.getElementById('btnJumpPage2');
+      const btnClearBoth = document.getElementById('btnClearBoth');
+      const chkAutoTrim = document.getElementById('chkAutoTrim');
+      const trimSliderWrap = document.getElementById('trimSliderWrap');
+      const trimStrengthSlider = document.getElementById('trimStrengthSlider');
+      const trimStrengthVal = document.getElementById('trimStrengthVal');
+      const sizeModeButtons = document.querySelectorAll('[data-size-mode]');
+
+      const dropZoneFront = document.getElementById('dropZoneFront');
+      const dropZoneBack = document.getElementById('dropZoneBack');
+      const dropBodyFront = document.getElementById('dropBodyFront');
+      const dropBodyBack = document.getElementById('dropBodyBack');
+      const fileInputFront = document.getElementById('fileInputFront');
+      const fileInputBack = document.getElementById('fileInputBack');
+      const previewFront = document.getElementById('previewFront');
+      const previewBack = document.getElementById('previewBack');
+      const sizeLabelFront = document.getElementById('sizeLabelFront');
+      const sizeLabelBack = document.getElementById('sizeLabelBack');
+
+      const cropperBox = document.getElementById('cropperBox');
+      const cropperTitle = document.getElementById('cropperTitle');
+      const cropSizeReadout = document.getElementById('cropSizeReadout');
+      const cropCanvas = document.getElementById('cropCanvas');
+      const cropCtx = cropCanvas.getContext('2d');
+      const btnCropAutoTrim = document.getElementById('btnCropAutoTrim');
+      const btnCropSelectAll = document.getElementById('btnCropSelectAll');
+      const btnCropRotate90 = document.getElementById('btnCropRotate90');
+      const btnCloseCropper = document.getElementById('btnCloseCropper');
+
+      btnJumpPage2.addEventListener('click', function () {
+        page2El.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // ===== 5. 狀態管理 =====
+      // sizeMode: 'auto' | '1' | '2' | '3'
+      let sizeMode = 'auto';
+      let activeCropSide = null; // 'front' | 'back' | null
+      let dragState = null;
+
+      // 正反面狀態物件：
+      // { img, rotation, srcCanvas, crop: {x,y,w,h}, dataUrl, widthMm, heightMm }
+      const sides = {
+        front: null,
+        back: null
+      };
+
+      function getTrimStrength() {
+        return Number(trimStrengthSlider.value) || 45;
+      }
+
+      function getLockedAspect() {
+        if (sizeMode === '1') return CARD_W_MM / (CARD_H_MM * 1);
+        if (sizeMode === '2') return CARD_W_MM / (CARD_H_MM * 2);
+        if (sizeMode === '3') return CARD_W_MM / (CARD_H_MM * 3);
+        return null;
+      }
+
+      function computePrintSizeMm(cropW, cropH) {
+        if (sizeMode === '1') return { widthMm: CARD_W_MM, heightMm: CARD_H_MM };
+        if (sizeMode === '2') return { widthMm: CARD_W_MM, heightMm: CARD_H_MM * 2 };
+        if (sizeMode === '3') return { widthMm: CARD_W_MM, heightMm: CARD_H_MM * 3 };
+
+        if (!cropW || !cropH) return { widthMm: CARD_W_MM, heightMm: CARD_H_MM };
+        const rawH = CARD_W_MM * (cropH / cropW);
+        let heightMm = Math.round(rawH * 10) / 10;
+        if (Math.abs(rawH - CARD_H_MM) <= 1.5) {
+          heightMm = CARD_H_MM;
+        } else if (Math.abs(rawH - CARD_H_MM * 2) <= 2.0) {
+          heightMm = CARD_H_MM * 2;
+        } else if (Math.abs(rawH - CARD_H_MM * 3) <= 2.5) {
+          heightMm = CARD_H_MM * 3;
+        }
+        heightMm = Math.max(15, Math.min(MAX_HEIGHT_MM, heightMm));
+        return { widthMm: CARD_W_MM, heightMm: heightMm };
+      }
+
+      // ===== 6. 掃描機專用智慧去白邊演算法 =====
+      // 核心策略：
+      // 1. 縮小至 480px 工作畫布（平滑濾除單點掃描雜訊且運算 < 15ms）
+      // 2. 動態取樣內縮邊緣環（2%～7%）的亮中性色作為掃描蓋板／白紙背景色（不受灰白底色或偏黃影響）
+      // 3. 自動剝除最外緣 2.5% 內的全長黑線／蓋板邊框陰影
+      // 4. 直接進行 8 連通區塊分析（CCL），保留黑白影印細邊框、濾除玻璃灰塵與邊緣細長陰影條
+      // 5. 保留主要證件區塊（支援 1～3 張證件並存）並取聯集外接框
+      function detectWhiteBorderCrop(srcCanvas, strength) {
+        const W = srcCanvas.width;
+        const H = srcCanvas.height;
+        const full = { x: 0, y: 0, w: W, h: H };
+        if (W < 24 || H < 24) return full;
+
+        const str = typeof strength === 'number' ? strength : getTrimStrength();
+        const maxDim = 480;
+        const scale = Math.min(1, maxDim / Math.max(W, H));
+        const w = Math.max(1, Math.round(W * scale));
+        const h = Math.max(1, Math.round(H * scale));
+
+        const workCanvas = document.createElement('canvas');
+        workCanvas.width = w;
+        workCanvas.height = h;
+        const wCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+        wCtx.imageSmoothingEnabled = true;
+        wCtx.imageSmoothingQuality = 'medium';
+        wCtx.drawImage(srcCanvas, 0, 0, w, h);
+
+        let data;
+        try {
+          data = wCtx.getImageData(0, 0, w, h).data;
+        } catch (err) {
+          return full;
+        }
+
+        // Step 1: 取樣 2%～7% 內縮邊緣環作為背景候選，避開最外圈掃描黑線
+        const in1X = Math.max(2, Math.floor(w * 0.02));
+        const in2X = Math.max(5, Math.floor(w * 0.07));
+        const in1Y = Math.max(2, Math.floor(h * 0.02));
+        const in2Y = Math.max(5, Math.floor(h * 0.07));
+
+        const bgMinLum = Math.max(145, 185 - str * 0.35);
+        const bgMaxChroma = 26 + str * 0.12;
+
+        let ringTotal = 0;
+        const candR = [];
+        const candG = [];
+        const candB = [];
+        const candLum = [];
+
+        for (let y = in1Y; y < h - in1Y; y++) {
+          const inHorizBand = (y < in2Y || y >= h - in2Y);
+          for (let x = in1X; x < w - in1X; x++) {
+            if (!inHorizBand && x >= in2X && x < w - in2X) {
+              x = w - in2X - 1;
+              continue;
+            }
+            ringTotal++;
+            const idx = (y * w + x) * 4;
+            if (data[idx + 3] < 20) continue;
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+            const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+            const chroma = maxC - minC;
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            if (lum > bgMinLum && chroma < bgMaxChroma) {
+              candR.push(r);
+              candG.push(g);
+              candB.push(b);
+              candLum.push(lum);
+            }
+          }
+        }
+
+        // 若邊緣幾乎沒有亮中性底色（代表圖檔本身已是裁切好的證件），直接保留原圖不誤裁
+        if (candLum.length < ringTotal * 0.12) {
+          return full;
+        }
+
+        // 取候選像素中較亮的前 65% 計算中位數背景色（避免卡片貼齊兩側邊緣時拉低背景值）
+        const sortedLum = candLum.slice().sort(function (a, b) { return a - b; });
+        const lumCut = sortedLum[Math.floor(sortedLum.length * 0.35)];
+        const bR = [];
+        const bG = [];
+        const bB = [];
+        for (let i = 0; i < candLum.length; i++) {
+          if (candLum[i] >= lumCut) {
+            bR.push(candR[i]);
+            bG.push(candG[i]);
+            bB.push(candB[i]);
+          }
+        }
+        bR.sort(function (a, b) { return a - b; });
+        bG.sort(function (a, b) { return a - b; });
+        bB.sort(function (a, b) { return a - b; });
+
+        const mid = Math.floor(bR.length / 2);
+        const bgR = bR[mid];
+        const bgG = bG[mid];
+        const bgB = bB[mid];
+        const bgChroma = Math.max(bgR, bgG, bgB) - Math.min(bgR, bgG, bgB);
+
+        // Step 2: 建立前景遮罩（色差或彩度差超過門檻）
+        const colorThresh = 8.0 + str * 0.45;  // str=10 -> 12.5, str=45 -> 28.25, str=90 -> 48.5
+        const chromaThresh = 8.0 + str * 0.30; // str=10 -> 11.0, str=45 -> 21.5,  str=90 -> 35.0
+
+        const totalPx = w * h;
+        const fg = new Uint8Array(totalPx);
+
+        for (let i = 0; i < totalPx; i++) {
+          const idx = i * 4;
+          if (data[idx + 3] < 20) continue;
+          const r = data[idx];
+          const g = data[idx + 1];
+          const b = data[idx + 2];
+
+          const dr = r > bgR ? r - bgR : bgR - r;
+          const dg = g > bgG ? g - bgG : bgG - g;
+          const db = b > bgB ? b - bgB : bgB - b;
+          const colorDiff = dr > dg ? (dr > db ? dr : db) : (dg > db ? dg : db);
+
+          const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+          const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+          const chromaDiff = (maxC - minC) - bgChroma;
+
+          if (colorDiff > colorThresh || chromaDiff > chromaThresh) {
+            fg[i] = 1;
+          }
+        }
+
+        // Step 3: 清除四邊最外圍 2.5% 的掃描機全長黑線／陰影條
+        const bezelY = Math.max(3, Math.floor(h * 0.025));
+        const bezelX = Math.max(3, Math.floor(w * 0.025));
+
+        for (let y = 0; y < bezelY; y++) {
+          let cnt = 0;
+          const off = y * w;
+          for (let x = 0; x < w; x++) cnt += fg[off + x];
+          if (cnt > w * 0.65) fg.fill(0, off, off + w);
+        }
+        for (let y = h - bezelY; y < h; y++) {
+          let cnt = 0;
+          const off = y * w;
+          for (let x = 0; x < w; x++) cnt += fg[off + x];
+          if (cnt > w * 0.65) fg.fill(0, off, off + w);
+        }
+        for (let x = 0; x < bezelX; x++) {
+          let cnt = 0;
+          for (let y = 0; y < h; y++) cnt += fg[y * w + x];
+          if (cnt > h * 0.65) {
+            for (let y = 0; y < h; y++) fg[y * w + x] = 0;
+          }
+        }
+        for (let x = w - bezelX; x < w; x++) {
+          let cnt = 0;
+          for (let y = 0; y < h; y++) cnt += fg[y * w + x];
+          if (cnt > h * 0.65) {
+            for (let y = 0; y < h; y++) fg[y * w + x] = 0;
+          }
+        }
+
+        // Step 4: 8 連通區塊分析 (CCL) 過濾灰塵雜點與邊緣細長陰影
+        const visited = new Uint8Array(totalPx);
+        const queue = new Int32Array(totalPx);
+        const blobs = [];
+        const minDustArea = Math.max(12, Math.floor(totalPx * 0.0003));
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const startIdx = y * w + x;
+            if (!fg[startIdx] || visited[startIdx]) continue;
+
+            let qHead = 0;
+            let qTail = 0;
+            queue[qTail++] = startIdx;
+            visited[startIdx] = 1;
+
+            let minX = x, maxX = x, minY = y, maxY = y;
+            let area = 0;
+
+            while (qHead < qTail) {
+              const cur = queue[qHead++];
+              const cy = Math.floor(cur / w);
+              const cx = cur - cy * w;
+              area++;
+              if (cx < minX) minX = cx;
+              if (cx > maxX) maxX = cx;
+              if (cy < minY) minY = cy;
+              if (cy > maxY) maxY = cy;
+
+              const y0 = cy > 0 ? cy - 1 : 0;
+              const y1 = cy + 1 < h ? cy + 1 : h - 1;
+              const x0 = cx > 0 ? cx - 1 : 0;
+              const x1 = cx + 1 < w ? cx + 1 : w - 1;
+
+              for (let ny = y0; ny <= y1; ny++) {
+                const nOff = ny * w;
+                for (let nx = x0; nx <= x1; nx++) {
+                  const nIdx = nOff + nx;
+                  if (fg[nIdx] && !visited[nIdx]) {
+                    visited[nIdx] = 1;
+                    queue[qTail++] = nIdx;
+                  }
+                }
+              }
+            }
+
+            const bw = maxX - minX + 1;
+            const bh = maxY - minY + 1;
+            const touchesEdge = (minX <= 2 || minY <= 2 || maxX >= w - 3 || maxY >= h - 3);
+            const isThinEdgeBar = touchesEdge && (bw < w * 0.05 || bh < h * 0.05);
+
+            if (!isThinEdgeBar && area >= minDustArea) {
+              blobs.push({
+                area: area,
+                bboxArea: bw * bh,
+                minX: minX,
+                minY: minY,
+                maxX: maxX,
+                maxY: maxY
+              });
+            }
+          }
+        }
+
+        if (blobs.length === 0) {
+          return full;
+        }
+
+        // Step 5: 依外接框面積保留主證件區塊（同時相容 1～3 張合掃與黑白影印空心外框）
+        let maxBboxArea = 0;
+        let bestBlob = blobs[0];
+        for (let i = 0; i < blobs.length; i++) {
+          if (blobs[i].bboxArea > maxBboxArea) {
+            maxBboxArea = blobs[i].bboxArea;
+            bestBlob = blobs[i];
+          }
+        }
+
+        const minKeepBbox = Math.max(totalPx * 0.004, maxBboxArea * 0.12);
+        const kept = blobs.filter(function (b) { return b.bboxArea >= minKeepBbox; });
+        if (kept.length === 0) {
+          kept.push(bestBlob);
+        }
+
+        let uMinX = w - 1, uMinY = h - 1, uMaxX = 0, uMaxY = 0;
+        for (let i = 0; i < kept.length; i++) {
+          if (kept[i].minX < uMinX) uMinX = kept[i].minX;
+          if (kept[i].minY < uMinY) uMinY = kept[i].minY;
+          if (kept[i].maxX > uMaxX) uMaxX = kept[i].maxX;
+          if (kept[i].maxY > uMaxY) uMaxY = kept[i].maxY;
+        }
+
+        // 映射回原解析度座標
+        const ox = Math.max(0, Math.round(uMinX / scale));
+        const oy = Math.max(0, Math.round(uMinY / scale));
+        const ox1 = Math.min(W - 1, Math.round((uMaxX + 1) / scale));
+        const oy1 = Math.min(H - 1, Math.round((uMaxY + 1) / scale));
+        const trimW = ox1 - ox + 1;
+        const trimH = oy1 - oy + 1;
+
+        if (trimW < 24 || trimH < 24) {
+          return full;
+        }
+
+        return { x: ox, y: oy, w: trimW, h: trimH };
+      }
+
+      // ===== 7. 建立旋轉後的原始畫布與輸出裁切影像 =====
+      function buildRotatedSourceCanvas(img, rotation) {
+        const natW = img.naturalWidth;
+        const natH = img.naturalHeight;
+        const swapped = (rotation === 90 || rotation === 270);
+        const c = document.createElement('canvas');
+        c.width = swapped ? natH : natW;
+        c.height = swapped ? natW : natH;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.translate(c.width / 2, c.height / 2);
+        ctx.rotate((rotation * Math.PI) / 180);
+        ctx.drawImage(img, -natW / 2, -natH / 2, natW, natH);
+        return c;
+      }
+
+      function renderCroppedOutput(sideKey) {
+        const st = sides[sideKey];
+        if (!st) return;
+
+        const crop = st.crop;
+        const size = computePrintSizeMm(crop.w, crop.h);
+        st.widthMm = size.widthMm;
+        st.heightMm = size.heightMm;
+
+        // 以高解析度輸出（至少 300 DPI：85.7mm ≈ 1012px）
+        const outW = Math.max(Math.round(crop.w), 1012);
+        const outH = Math.round(outW * (size.heightMm / size.widthMm));
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = outW;
+        outCanvas.height = outH;
+        const outCtx = outCanvas.getContext('2d');
+        outCtx.fillStyle = '#ffffff';
+        outCtx.fillRect(0, 0, outW, outH);
+        outCtx.imageSmoothingEnabled = true;
+        outCtx.imageSmoothingQuality = 'high';
+        outCtx.drawImage(st.srcCanvas, crop.x, crop.y, crop.w, crop.h, 0, 0, outW, outH);
+
+        st.dataUrl = outCanvas.toDataURL('image/jpeg', 0.95);
+      }
+
+      function loadFileIntoSide(file, sideKey) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const srcCanvas = buildRotatedSourceCanvas(img, 0);
+            const initCrop = chkAutoTrim.checked
+              ? detectWhiteBorderCrop(srcCanvas)
+              : { x: 0, y: 0, w: srcCanvas.width, h: srcCanvas.height };
+
+            sides[sideKey] = {
+              img: img,
+              rotation: 0,
+              srcCanvas: srcCanvas,
+              crop: initCrop,
+              dataUrl: '',
+              widthMm: CARD_W_MM,
+              heightMm: CARD_H_MM
+            };
+
+            renderCroppedOutput(sideKey);
+            syncAllUI();
+
+            if (activeCropSide === sideKey) {
+              renderCropCanvas();
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function handleIncomingFiles(fileList, preferredSide) {
+        const imageFiles = Array.from(fileList || []).filter(function (f) {
+          return f.type && f.type.startsWith('image/');
+        });
+        if (imageFiles.length === 0) return;
+
+        if (imageFiles.length >= 2) {
+          loadFileIntoSide(imageFiles[0], 'front');
+          loadFileIntoSide(imageFiles[1], 'back');
+        } else {
+          loadFileIntoSide(imageFiles[0], preferredSide);
+        }
+      }
+
+      // ===== 8. 綁定拖曳與點擊選檔事件 =====
+      function bindDropZone(zoneEl, bodyEl, inputEl, sideKey) {
+        bodyEl.addEventListener('click', function () {
+          if (sides[sideKey]) {
+            openCropper(sideKey);
+          } else {
+            inputEl.click();
+          }
+        });
+
+        inputEl.addEventListener('change', function (e) {
+          handleIncomingFiles(e.target.files, sideKey);
+          e.target.value = '';
+        });
+
+        ['dragenter', 'dragover'].forEach(function (evName) {
+          zoneEl.addEventListener(evName, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            zoneEl.classList.add('drag-over');
+          });
+        });
+
+        ['dragleave', 'dragend'].forEach(function (evName) {
+          zoneEl.addEventListener(evName, function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (!zoneEl.contains(e.relatedTarget)) {
+              zoneEl.classList.remove('drag-over');
+            }
+          });
+        });
+
+        zoneEl.addEventListener('drop', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          zoneEl.classList.remove('drag-over');
+          if (e.dataTransfer && e.dataTransfer.files) {
+            handleIncomingFiles(e.dataTransfer.files, sideKey);
+          }
+        });
+      }
+
+      bindDropZone(dropZoneFront, dropBodyFront, fileInputFront, 'front');
+      bindDropZone(dropZoneBack, dropBodyBack, fileInputBack, 'back');
+
+      window.addEventListener('dragover', function (e) { e.preventDefault(); });
+      window.addEventListener('drop', function (e) {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          const targetSide = sides.front && !sides.back ? 'back' : 'front';
+          handleIncomingFiles(e.dataTransfer.files, targetSide);
+        }
+      });
+
+      // ===== 9. 列印尺寸模式與去白邊強度即時控制 =====
+      sizeModeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          sizeMode = btn.dataset.sizeMode;
+          sizeModeButtons.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+
+          ['front', 'back'].forEach(function (sideKey) {
+            if (sides[sideKey]) {
+              renderCroppedOutput(sideKey);
+            }
+          });
+
+          syncAllUI();
+          if (activeCropSide && sides[activeCropSide]) {
+            renderCropCanvas();
+          }
+        });
+      });
+
+      function retrimAllImported() {
+        ['front', 'back'].forEach(function (sideKey) {
+          const st = sides[sideKey];
+          if (!st) return;
+          st.crop = chkAutoTrim.checked
+            ? detectWhiteBorderCrop(st.srcCanvas)
+            : { x: 0, y: 0, w: st.srcCanvas.width, h: st.srcCanvas.height };
+          renderCroppedOutput(sideKey);
+        });
+        syncAllUI();
+        if (activeCropSide && sides[activeCropSide]) {
+          renderCropCanvas();
+        }
+      }
+
+      chkAutoTrim.addEventListener('change', function () {
+        trimSliderWrap.classList.toggle('disabled', !chkAutoTrim.checked);
+        retrimAllImported();
+      });
+
+      let sliderTimer = null;
+      trimStrengthSlider.addEventListener('input', function () {
+        trimStrengthVal.textContent = trimStrengthSlider.value;
+        if (!chkAutoTrim.checked) return;
+        if (sliderTimer) clearTimeout(sliderTimer);
+        sliderTimer = setTimeout(function () {
+          retrimAllImported();
+        }, 40);
+      });
+
+      // ===== 10. 單張操作：旋轉、重新去白邊、清除 =====
+      window.rotateSide = function (sideKey, deltaDeg) {
+        const st = sides[sideKey];
+        if (!st) return;
+        st.rotation = (st.rotation + deltaDeg + 360) % 360;
+        st.srcCanvas = buildRotatedSourceCanvas(st.img, st.rotation);
+        st.crop = chkAutoTrim.checked
+          ? detectWhiteBorderCrop(st.srcCanvas)
+          : { x: 0, y: 0, w: st.srcCanvas.width, h: st.srcCanvas.height };
+        renderCroppedOutput(sideKey);
+        syncAllUI();
+        if (activeCropSide === sideKey) {
+          renderCropCanvas();
+        }
+      };
+
+      window.retrimSide = function (sideKey) {
+        const st = sides[sideKey];
+        if (!st) return;
+        st.crop = detectWhiteBorderCrop(st.srcCanvas);
+        renderCroppedOutput(sideKey);
+        syncAllUI();
+        if (activeCropSide === sideKey) {
+          renderCropCanvas();
+        }
+      };
+
+      window.clearSide = function (sideKey) {
+        sides[sideKey] = null;
+        if (activeCropSide === sideKey) {
+          closeCropper();
+        }
+        syncAllUI();
+      };
+
+      btnClearBoth.addEventListener('click', function () {
+        sides.front = null;
+        sides.back = null;
+        closeCropper();
+        syncAllUI();
+      });
+
+      // ===== 11. 互動手動框選畫布 (第 1 層直接展開) =====
+      window.openCropper = function (sideKey) {
+        if (!sides[sideKey]) return;
+        activeCropSide = sideKey;
+        cropperBox.classList.add('open');
+        cropperTitle.innerHTML = '&#9986; 手動框選微調：' + (sideKey === 'front' ? '正面圖檔' : '反面圖檔');
+        dropZoneFront.classList.toggle('editing', sideKey === 'front');
+        dropZoneBack.classList.toggle('editing', sideKey === 'back');
+        renderCropCanvas();
+      };
+
+      function closeCropper() {
+        activeCropSide = null;
+        dragState = null;
+        cropperBox.classList.remove('open');
+        dropZoneFront.classList.remove('editing');
+        dropZoneBack.classList.remove('editing');
+      }
+
+      btnCloseCropper.addEventListener('click', closeCropper);
+
+      btnCropAutoTrim.addEventListener('click', function () {
+        if (!activeCropSide || !sides[activeCropSide]) return;
+        window.retrimSide(activeCropSide);
+      });
+
+      btnCropSelectAll.addEventListener('click', function () {
+        if (!activeCropSide || !sides[activeCropSide]) return;
+        const st = sides[activeCropSide];
+        st.crop = { x: 0, y: 0, w: st.srcCanvas.width, h: st.srcCanvas.height };
+        renderCroppedOutput(activeCropSide);
+        syncAllUI();
+        renderCropCanvas();
+      });
+
+      btnCropRotate90.addEventListener('click', function () {
+        if (!activeCropSide || !sides[activeCropSide]) return;
+        window.rotateSide(activeCropSide, 90);
+      });
+
+      function clampSideCrop(st) {
+        const sw = st.srcCanvas.width;
+        const sh = st.srcCanvas.height;
+        const minSize = 24;
+        st.crop.w = Math.max(minSize, Math.min(st.crop.w, sw));
+        st.crop.h = Math.max(minSize, Math.min(st.crop.h, sh));
+        st.crop.x = Math.max(0, Math.min(st.crop.x, sw - st.crop.w));
+        st.crop.y = Math.max(0, Math.min(st.crop.y, sh - st.crop.h));
+      }
+
+      function getHandles(crop) {
+        const cx = crop.x + crop.w / 2;
+        const cy = crop.y + crop.h / 2;
+        return [
+          { name: 'nw', x: crop.x, y: crop.y, cursor: 'nwse-resize' },
+          { name: 'n',  x: cx, y: crop.y, cursor: 'ns-resize' },
+          { name: 'ne', x: crop.x + crop.w, y: crop.y, cursor: 'nesw-resize' },
+          { name: 'e',  x: crop.x + crop.w, y: cy, cursor: 'ew-resize' },
+          { name: 'se', x: crop.x + crop.w, y: crop.y + crop.h, cursor: 'nwse-resize' },
+          { name: 's',  x: cx, y: crop.y + crop.h, cursor: 'ns-resize' },
+          { name: 'sw', x: crop.x, y: crop.y + crop.h, cursor: 'nesw-resize' },
+          { name: 'w',  x: crop.x, y: cy, cursor: 'ew-resize' }
+        ];
+      }
+
+      function renderCropCanvas() {
+        if (!activeCropSide || !sides[activeCropSide]) return;
+        const st = sides[activeCropSide];
+        const sw = st.srcCanvas.width;
+        const sh = st.srcCanvas.height;
+        const crop = st.crop;
+
+        if (cropCanvas.width !== sw || cropCanvas.height !== sh) {
+          cropCanvas.width = sw;
+          cropCanvas.height = sh;
+        }
+
+        cropCtx.clearRect(0, 0, sw, sh);
+        cropCtx.drawImage(st.srcCanvas, 0, 0);
+
+        cropCtx.save();
+        cropCtx.fillStyle = 'rgba(0, 0, 0, 0.54)';
+        cropCtx.beginPath();
+        cropCtx.rect(0, 0, sw, sh);
+        cropCtx.rect(crop.x, crop.y, crop.w, crop.h);
+        cropCtx.fill('evenodd');
+
+        const rect = cropCanvas.getBoundingClientRect();
+        const scale = rect.width > 0 ? (sw / rect.width) : 1;
+        const lineW = Math.max(1.5, 2.4 * scale);
+        const handleSize = Math.max(8, 11 * scale);
+
+        cropCtx.strokeStyle = '#22c55e';
+        cropCtx.lineWidth = lineW;
+        cropCtx.strokeRect(crop.x, crop.y, crop.w, crop.h);
+
+        const handles = getHandles(crop);
+        cropCtx.fillStyle = '#ffffff';
+        cropCtx.strokeStyle = '#15803d';
+        cropCtx.lineWidth = Math.max(1.5, 1.8 * scale);
+        handles.forEach(function (h) {
+          cropCtx.fillRect(h.x - handleSize / 2, h.y - handleSize / 2, handleSize, handleSize);
+          cropCtx.strokeRect(h.x - handleSize / 2, h.y - handleSize / 2, handleSize, handleSize);
+        });
+
+        cropCtx.restore();
+
+        const printSz = computePrintSizeMm(crop.w, crop.h);
+        cropSizeReadout.textContent =
+          '框選：' + Math.round(crop.w) + ' × ' + Math.round(crop.h) + ' px → 第2頁列印 ' +
+          printSz.widthMm + ' × ' + printSz.heightMm + ' mm';
+      }
+
+      function getCropCanvasPoint(evt, st) {
+        const rect = cropCanvas.getBoundingClientRect();
+        const scaleX = st.srcCanvas.width / rect.width;
+        const scaleY = st.srcCanvas.height / rect.height;
+        return {
+          x: (evt.clientX - rect.left) * scaleX,
+          y: (evt.clientY - rect.top) * scaleY,
+          scale: scaleX
+        };
+      }
+
+      function hitTestCrop(pt, crop) {
+        const hitRadius = Math.max(12, 16 * pt.scale);
+        const handles = getHandles(crop);
+        for (let i = 0; i < handles.length; i++) {
+          const h = handles[i];
+          if (Math.abs(pt.x - h.x) <= hitRadius && Math.abs(pt.y - h.y) <= hitRadius) {
+            return { mode: h.name, cursor: h.cursor };
+          }
+        }
+        if (
+          pt.x >= crop.x &&
+          pt.x <= crop.x + crop.w &&
+          pt.y >= crop.y &&
+          pt.y <= crop.y + crop.h
+        ) {
+          return { mode: 'move', cursor: 'move' };
+        }
+        return { mode: 'draw', cursor: 'crosshair' };
+      }
+
+      cropCanvas.addEventListener('pointerdown', function (evt) {
+        if (!activeCropSide || !sides[activeCropSide]) return;
+        const st = sides[activeCropSide];
+        evt.preventDefault();
+        cropCanvas.setPointerCapture(evt.pointerId);
+        const pt = getCropCanvasPoint(evt, st);
+        const hit = hitTestCrop(pt, st.crop);
+        dragState = {
+          mode: hit.mode,
+          startX: pt.x,
+          startY: pt.y,
+          initCrop: { x: st.crop.x, y: st.crop.y, w: st.crop.w, h: st.crop.h }
+        };
+      });
+
+      cropCanvas.addEventListener('pointermove', function (evt) {
+        if (!activeCropSide || !sides[activeCropSide]) return;
+        const st = sides[activeCropSide];
+        const pt = getCropCanvasPoint(evt, st);
+
+        if (!dragState) {
+          const hit = hitTestCrop(pt, st.crop);
+          cropCanvas.style.cursor = hit.cursor;
+          return;
+        }
+
+        evt.preventDefault();
+        const sw = st.srcCanvas.width;
+        const sh = st.srcCanvas.height;
+        const lockedAspect = getLockedAspect();
+        const minW = lockedAspect ? Math.max(30, 30 * lockedAspect) : 30;
+        const minH = lockedAspect ? (minW / lockedAspect) : 30;
+        const dx = pt.x - dragState.startX;
+        const dy = pt.y - dragState.startY;
+        const ic = dragState.initCrop;
+        const mode = dragState.mode;
+
+        if (mode === 'move') {
+          st.crop.x = Math.max(0, Math.min(ic.x + dx, sw - ic.w));
+          st.crop.y = Math.max(0, Math.min(ic.y + dy, sh - ic.h));
+        } else if (mode === 'draw') {
+          const clampedX = Math.max(0, Math.min(pt.x, sw));
+          const clampedY = Math.max(0, Math.min(pt.y, sh));
+          let w = Math.abs(clampedX - dragState.startX);
+          let h = Math.abs(clampedY - dragState.startY);
+          const dirX = clampedX >= dragState.startX ? 1 : -1;
+          const dirY = clampedY >= dragState.startY ? 1 : -1;
+
+          if (lockedAspect) {
+            if (w / lockedAspect > h) {
+              h = w / lockedAspect;
+            } else {
+              w = h * lockedAspect;
+            }
+            const maxW = dirX > 0 ? (sw - dragState.startX) : dragState.startX;
+            const maxH = dirY > 0 ? (sh - dragState.startY) : dragState.startY;
+            if (w > maxW) {
+              w = maxW;
+              h = w / lockedAspect;
+            }
+            if (h > maxH) {
+              h = maxH;
+              w = h * lockedAspect;
+            }
+          }
+
+          st.crop.w = Math.max(minW, w);
+          st.crop.h = Math.max(minH, h);
+          st.crop.x = dirX > 0 ? dragState.startX : dragState.startX - st.crop.w;
+          st.crop.y = dirY > 0 ? dragState.startY : dragState.startY - st.crop.h;
+          clampSideCrop(st);
+        } else {
+          let left = ic.x;
+          let top = ic.y;
+          let right = ic.x + ic.w;
+          let bottom = ic.y + ic.h;
+
+          if (mode.indexOf('w') !== -1) left = Math.max(0, Math.min(ic.x + dx, right - minW));
+          if (mode.indexOf('e') !== -1) right = Math.min(sw, Math.max(ic.x + ic.w + dx, left + minW));
+          if (mode.indexOf('n') !== -1) top = Math.max(0, Math.min(ic.y + dy, bottom - minH));
+          if (mode.indexOf('s') !== -1) bottom = Math.min(sh, Math.max(ic.y + ic.h + dy, top + minH));
+
+          let newW = right - left;
+          let newH = bottom - top;
+
+          if (lockedAspect) {
+            if (mode === 'n' || mode === 's') {
+              newW = newH * lockedAspect;
+              const centerX = ic.x + ic.w / 2;
+              left = centerX - newW / 2;
+              if (left < 0) left = 0;
+              if (left + newW > sw) {
+                newW = sw - left;
+                newH = newW / lockedAspect;
+                if (mode === 'n') top = bottom - newH;
+              }
+            } else {
+              newH = newW / lockedAspect;
+              if (mode === 'e' || mode === 'w') {
+                const centerY = ic.y + ic.h / 2;
+                top = centerY - newH / 2;
+                if (top < 0) top = 0;
+                if (top + newH > sh) {
+                  newH = sh - top;
+                  newW = newH * lockedAspect;
+                  if (mode === 'w') left = right - newW;
+                }
+              } else if (mode.indexOf('n') !== -1) {
+                top = bottom - newH;
+                if (top < 0) {
+                  top = 0;
+                  newH = bottom;
+                  newW = newH * lockedAspect;
+                  if (mode === 'nw') left = right - newW;
+                }
+              } else {
+                if (top + newH > sh) {
+                  newH = sh - top;
+                  newW = newH * lockedAspect;
+                  if (mode === 'sw') left = right - newW;
+                }
+              }
+            }
+          }
+
+          st.crop = { x: left, y: top, w: newW, h: newH };
+          clampSideCrop(st);
+        }
+
+        renderCropCanvas();
+      });
+
+      function endCropDrag(evt) {
+        if (!dragState) return;
+        try { cropCanvas.releasePointerCapture(evt.pointerId); } catch (e) {}
+        dragState = null;
+        if (activeCropSide && sides[activeCropSide]) {
+          renderCroppedOutput(activeCropSide);
+          syncAllUI();
+        }
+      }
+
+      cropCanvas.addEventListener('pointerup', endCropDrag);
+      cropCanvas.addEventListener('pointercancel', endCropDrag);
+
+      // ===== 12. 同步第 1 層預覽與第 2 頁純影像 =====
+      function syncAllUI() {
+        const frontSt = sides.front;
+        const backSt = sides.back;
+        const count = (frontSt ? 1 : 0) + (backSt ? 1 : 0);
+        const fallbackH = sizeMode === '2' ? CARD_H_MM * 2 : (sizeMode === '3' ? CARD_H_MM * 3 : CARD_H_MM);
+
+        // 正面
+        if (frontSt) {
+          previewFront.src = frontSt.dataUrl;
+          dropZoneFront.classList.add('filled');
+          sizeLabelFront.textContent = frontSt.widthMm + ' × ' + frontSt.heightMm + ' mm';
+
+          imgFront.src = frontSt.dataUrl;
+          frameFront.style.width = frontSt.widthMm + 'mm';
+          frameFront.style.height = frontSt.heightMm + 'mm';
+          frameFront.classList.add('has-image');
+        } else {
+          previewFront.removeAttribute('src');
+          dropZoneFront.classList.remove('filled');
+          sizeLabelFront.textContent = '';
+
+          imgFront.removeAttribute('src');
+          frameFront.style.width = CARD_W_MM + 'mm';
+          frameFront.style.height = (backSt ? backSt.heightMm : fallbackH) + 'mm';
+          frameFront.classList.remove('has-image');
+        }
+
+        // 反面
+        if (backSt) {
+          previewBack.src = backSt.dataUrl;
+          dropZoneBack.classList.add('filled');
+          sizeLabelBack.textContent = backSt.widthMm + ' × ' + backSt.heightMm + ' mm';
+
+          imgBack.src = backSt.dataUrl;
+          frameBack.style.width = backSt.widthMm + 'mm';
+          frameBack.style.height = backSt.heightMm + 'mm';
+          frameBack.classList.add('has-image');
+        } else {
+          previewBack.removeAttribute('src');
+          dropZoneBack.classList.remove('filled');
+          sizeLabelBack.textContent = '';
+
+          imgBack.removeAttribute('src');
+          frameBack.style.width = CARD_W_MM + 'mm';
+          frameBack.style.height = (frontSt ? frontSt.heightMm : fallbackH) + 'mm';
+          frameBack.classList.remove('has-image');
+        }
+
+        page2El.classList.toggle('is-empty', count === 0);
+        btnJumpPage2.style.display = count > 0 ? 'inline-flex' : 'none';
+        btnClearBoth.style.display = count > 0 ? 'inline-flex' : 'none';
+
+        if (count === 0) {
+          captureStatusBadge.textContent = '第2頁：尚未匯入 (0/2)';
+          captureStatusBadge.classList.remove('ready');
+        } else if (count === 1) {
+          captureStatusBadge.textContent = '第2頁：已匯入 1/2 張';
+          captureStatusBadge.classList.remove('ready');
+        } else {
+          captureStatusBadge.textContent = '第2頁：已完成正反面 (2/2)，可直接列印 2 頁';
+          captureStatusBadge.classList.add('ready');
+        }
+      }
+
+      // 頁面載入初始化
+      setTodayRocDate();
+      syncAllUI();
+    })();
+  </script>
+</body>
+</html>
